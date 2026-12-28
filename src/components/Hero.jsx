@@ -122,10 +122,10 @@ export default function Hero() {
               </div>
             </div>
             <div className="float-card float-bottom">
-              <div className="float-icon">🏠</div>
+              <div className="float-icon">✅</div>
               <div>
-                <div className="float-title">2,400+ Listings</div>
-                <div className="float-sub">Across 20+ cities in India</div>
+                <div className="float-title">Listing verified</div>
+                <div className="float-sub">2 BHK Flat, Baner</div>
               </div>
             </div>
           </div>
