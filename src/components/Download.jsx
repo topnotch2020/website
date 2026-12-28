@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { postJson } from '../api/client.js'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -7,44 +8,28 @@ export default function Download() {
   const [msg, setMsg]         = useState({ text: '', type: '' })
   const [loading, setLoading] = useState(false)
 
-  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
-
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setMsg({ text: '', type: '' });
+    e.preventDefault()
+    setMsg({ text: '', type: '' })
 
     if (!email.trim()) {
-      setMsg({ text: 'Please enter your email address.', type: 'error' });
-      return;
+      setMsg({ text: 'Please enter your email address.', type: 'error' })
+      return
     }
     if (!EMAIL_RE.test(email.trim())) {
-      setMsg({ text: 'Please enter a valid email address.', type: 'error' });
-      return;
+      setMsg({ text: 'Please enter a valid email address.', type: 'error' })
+      return
     }
 
-    setLoading(true);
-
+    setLoading(true)
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/marketing/waitlist`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email: email.trim(), source: 'website' }),
-      });
-
-      const result = await response.json();
-      if (!response.ok) {
-        setMsg({ text: result?.message || 'Unable to submit your email. Please try again later.', type: 'error' });
-      } else {
-        setMsg({ text: result?.message || "You're on the list! We'll notify you when we launch in your city.", type: 'success' });
-        setEmail('');
-      }
+      const result = await postJson('/marketing/waitlist', { email: email.trim(), source: 'website' })
+      setMsg({ text: result.message || "You're on the list!", type: 'success' })
+      setEmail('')
     } catch (error) {
-      setMsg({ text: 'Network error. Please try again later.', type: 'error' });
-      console.error('Waitlist submit failed:', error);
+      setMsg({ text: error.message, type: 'error' })
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
   }
 

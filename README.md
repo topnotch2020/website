@@ -24,8 +24,12 @@ If you want the website to deploy automatically on pushes to `main`, set these G
 Then enable the workflow file:
 - `.github/workflows/aws-s3-deploy.yml`
 
+## Server address
+`VITE_API_BASE_URL` is the server address **without** `/api/v1`. It is built into the site, so after changing it the site must be built and released again. The build stops with a message if it is missing or written wrongly.
+
 ## Local Build
 ```bash
 npm install
-npm run build
+npm run check   # lint, tests and a test build; needs no server address
+npm run build   # needs VITE_API_BASE_URL
 ```
