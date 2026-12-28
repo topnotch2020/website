@@ -64,3 +64,12 @@ test('text saved in the admin console is used, and a part the server does not se
   assert.equal(mergeContent(saved).termsOfService.sections.length, 10)
   assert.equal(mergeContent(undefined).privacyPolicy.sections.length, 11)
 })
+
+test('only a real, switched-on phone number is offered for support', () => {
+  assert.doesNotMatch(render('/'), /Call Support|href="tel:/)
+  const phones = (value, enabled = true) =>
+    mergeContent({ helpSupport: { channels: [{ type: 'phone', title: 'Call Support', value, enabled }] } }).helpSupport.channels.length
+  assert.equal(phones('+91 98765 43210'), 0)
+  assert.equal(phones('+91 91234 56780'), 1)
+  assert.equal(phones('+91 91234 56780', false), 0)
+})

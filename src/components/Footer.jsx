@@ -6,14 +6,14 @@ import Logo from './Logo'
 
 export default function Footer() {
   const [supportChannels, setSupportChannels] = useState(
-    DEFAULT_APP_CONTENT.helpSupport.channels.filter((c) => c.enabled)
+    DEFAULT_APP_CONTENT.helpSupport.channels
   )
 
   useEffect(() => {
     let cancelled = false
     fetchAppContent().then((content) => {
       if (!cancelled) {
-        setSupportChannels(content.helpSupport.channels.filter((c) => c.enabled))
+        setSupportChannels(content.helpSupport.channels)
       }
     })
     return () => { cancelled = true }

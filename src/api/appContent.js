@@ -1,15 +1,21 @@
 import { DEFAULT_APP_CONTENT } from '../constants/defaultAppContent.js'
 import { API_BASE_URL } from './client.js'
 
+// A made-up number that older saved content can still hold. It is nobody at BrokerLoop, so it is never shown.
+const SAMPLE_NUMBER = '9876543210'
+const isUsable = (channel) =>
+  channel.enabled && !(channel.type !== 'email' && channel.value.replace(/\D/g, '').endsWith(SAMPLE_NUMBER))
+
 let cachedContent = null
 
 /** Uses each part the server sends, and the built-in text for any part it does not. */
 export function mergeContent(payload) {
   const document = (key) => (payload?.[key]?.sections?.length ? payload[key] : DEFAULT_APP_CONTENT[key])
+  const helpSupport = payload?.helpSupport?.channels?.length ? payload.helpSupport : DEFAULT_APP_CONTENT.helpSupport
   return {
     privacyPolicy: document('privacyPolicy'),
     termsOfService: document('termsOfService'),
-    helpSupport: payload?.helpSupport?.channels?.length ? payload.helpSupport : DEFAULT_APP_CONTENT.helpSupport,
+    helpSupport: { ...helpSupport, channels: helpSupport.channels.filter(isUsable) },
   }
 }
 
