@@ -8,10 +8,11 @@ import { createServer } from 'vite'
 const vite = await createServer({ cacheDir: 'node_modules/.vite-content-test', appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true }, ssr: { noExternal: ['react-router-dom', 'react-router'], resolve: { conditions: ['import', 'default'] } }, server: { middlewareMode: true, hmr: false, ws: false } })
 after(() => vite.close())
 const { default: App } = await vite.ssrLoadModule('/src/App.jsx')
+const { mergeContent } = await vite.ssrLoadModule('/src/api/appContent.js')
 const { StaticRouter } = await vite.ssrLoadModule('react-router-dom')
 
 const render = (path) => renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(App)))
-const PAGES = ['/', '/privacy-policy', '/delete-account', '/forgot-password', '/reset-password', '/reset-password?token=x']
+const PAGES = ['/', '/privacy-policy', '/terms', '/delete-account', '/forgot-password', '/reset-password', '/reset-password?token=x']
 
 test('no page brings back a claim that is not true', () => {
   const claims = [
@@ -41,4 +42,25 @@ test('a reset link without its code is called incomplete, not expired', () => {
   assert.match(html, /This link is incomplete/)
   assert.doesNotMatch(html, /expired/i)
   assert.match(html, /href="\/forgot-password"/)
+})
+
+test('the full terms and privacy policy show without the server, with a date, a contact and links to each other', () => {
+  const terms = render('/terms')
+  const privacy = render('/privacy-policy')
+  assert.equal(terms.match(/<h2>/g).length, 10)
+  assert.equal(privacy.match(/<h2>/g).length, 11)
+  for (const html of [terms, privacy]) {
+    assert.match(html, /Effective date: \d+ \w+ \d{4}/)
+    assert.match(html, /href="mailto:/)
+  }
+  assert.match(terms, /href="\/privacy-policy"/)
+  assert.match(privacy, /href="\/terms"/)
+  assert.match(render('/'), /href="\/terms"/)
+})
+
+test('text saved in the admin console is used, and a part the server does not send is filled in', () => {
+  const saved = { privacyPolicy: { sections: [{ title: 'New', body: 'Words' }] } }
+  assert.equal(mergeContent(saved).privacyPolicy.sections[0].title, 'New')
+  assert.equal(mergeContent(saved).termsOfService.sections.length, 10)
+  assert.equal(mergeContent(undefined).privacyPolicy.sections.length, 11)
 })
