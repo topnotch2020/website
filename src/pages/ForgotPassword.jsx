@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AuthPageLayout from '../components/AuthPageLayout'
+import { usePageTitle } from '../hooks/usePageTitle.js'
 import { forgotPassword } from '../api/auth.js'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -12,12 +13,7 @@ export default function ForgotPassword() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [resendSeconds, setResendSeconds] = useState(0)
 
-  useEffect(() => {
-    document.title = 'Forgot Password — BrokerLoop'
-    return () => {
-      document.title = 'BrokerLoop — Connect Brokers. Close Deals Faster.'
-    }
-  }, [])
+  usePageTitle('Forgot Password')
 
   useEffect(() => {
     if (resendSeconds <= 0) return undefined

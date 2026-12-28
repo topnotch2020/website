@@ -36,7 +36,7 @@ export default function Footer() {
             <a href="#hero" className="legal-logo-link" onClick={(e) => scrollTo(e, '#hero')}>
               <Logo white />
             </a>
-            <p>India's dedicated real estate platform connecting verified brokers with property seekers across major cities.</p>
+            <p>The property app for real estate brokers in Pune.</p>
           </div>
 
           <div className="footer-col">
@@ -46,7 +46,7 @@ export default function Footer() {
                 { href: '#features',     label: 'Features' },
                 { href: '#how-it-works', label: 'How It Works' },
                 { href: '#for-brokers',  label: 'For Brokers' },
-                { href: '#download',     label: 'Download App' },
+                { href: '#download',     label: 'Get the App' },
               ].map(({ href, label }) => (
                 <li key={href}><a href={href} onClick={(e) => scrollTo(e, href)}>{label}</a></li>
               ))}
@@ -85,8 +85,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} BrokerLoop. All rights reserved. Built with ❤️ in India.</p>
-          <p>BrokerLoop — Real Estate Simplified</p>
+          <p>© {new Date().getFullYear()} BrokerLoop. All rights reserved.</p>
         </div>
       </div>
     </footer>

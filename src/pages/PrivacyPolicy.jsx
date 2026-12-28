@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Logo from '../components/Logo'
+import { usePageTitle } from '../hooks/usePageTitle.js'
 import { fetchAppContent } from '../api/appContent.js'
 import { DEFAULT_APP_CONTENT } from '../constants/defaultAppContent.js'
 
@@ -8,9 +9,10 @@ export default function PrivacyPolicy() {
   const [sections, setSections] = useState(DEFAULT_APP_CONTENT.privacyPolicy.sections)
   const [loading, setLoading] = useState(true)
 
+  usePageTitle('Privacy Policy')
+
   useEffect(() => {
     let cancelled = false
-    document.title = 'Privacy Policy — BrokerLoop'
 
     fetchAppContent(true).then((content) => {
       if (!cancelled) {
@@ -21,7 +23,6 @@ export default function PrivacyPolicy() {
 
     return () => {
       cancelled = true
-      document.title = 'BrokerLoop — Connect Brokers. Close Deals Faster.'
     }
   }, [])
 

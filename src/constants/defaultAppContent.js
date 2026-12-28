@@ -1,3 +1,5 @@
+import { buildMailto, SUPPORT_EMAIL } from './support.js'
+
 export const DEFAULT_APP_CONTENT = {
   privacyPolicy: {
     sections: [
@@ -27,8 +29,8 @@ export const DEFAULT_APP_CONTENT = {
       {
         type: 'email',
         title: 'Email Support',
-        subtitle: 'brokerloopapp@gmail.com',
-        value: 'brokerloopapp@gmail.com',
+        subtitle: SUPPORT_EMAIL,
+        value: SUPPORT_EMAIL,
         enabled: true,
       },
       {
@@ -53,7 +55,7 @@ export function buildSupportUrl(channel) {
   const value = channel.value.trim()
   switch (channel.type) {
     case 'email':
-      return `mailto:${value}?subject=${encodeURIComponent('BrokerLoop Support')}`
+      return buildMailto(value)
     case 'phone': {
       const digits = value.replace(/\D/g, '')
       return `tel:+${digits.replace(/^\+/, '')}`
