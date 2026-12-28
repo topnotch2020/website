@@ -5,7 +5,7 @@ export default function Logo({ white = false, className = '' }) {
         <path d="M3 12L12 3L21 12" />
         <path d="M5 10V20H9V14H15V20H19V10" />
       </svg>
-      Broker<span>Loop</span>
+      <b>Broker<span>Loop</span></b>
     </span>
   )
 }

@@ -19,6 +19,6 @@ export async function postJson(path, body) {
   // A server that is switched off can still answer, with a web page instead of data.
   const data = await response.json().catch(() => null)
   if (!data || response.status >= 500) throw new Error(UNREACHABLE)
-  if (!response.ok) throw new Error(data.message || UNREACHABLE)
+  if (!response.ok) throw Object.assign(new Error(data.message || UNREACHABLE), { status: response.status })
   return data
 }

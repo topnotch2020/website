@@ -4,8 +4,12 @@ import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
 import DeleteAccount from './pages/DeleteAccount.jsx'
+import NotFound from './pages/NotFound.jsx'
+import { useScrollOnNavigate } from './hooks/useScrollOnNavigate.js'
 
 export default function App() {
+  useScrollOnNavigate()
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
@@ -14,6 +18,7 @@ export default function App() {
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/set-password" element={<ResetPassword />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }
