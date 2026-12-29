@@ -61,7 +61,8 @@ export default function DeleteAccount() {
             <h2>Your listings</h2>
             <p>
               Your listings leave BrokerLoop straight away. Some listing details and photos stay in
-              our systems for now. Email us if you want them removed.
+              our systems for now, and alerts that other brokers already received from you are not
+              removed. Email us if you want these removed.
             </p>
           </article>
 

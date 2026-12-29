@@ -1212,15 +1212,6 @@ a.store-btn:hover {
   font-size: 1.05rem;
 }
 
-.legal-loading {
-  padding: 32px;
-  text-align: center;
-  color: var(--gray-500);
-  background: var(--white);
-  border-radius: var(--r-lg);
-  border: 1px solid var(--gray-200);
-}
-
 .legal-sections {
   display: flex;
   flex-direction: column;
