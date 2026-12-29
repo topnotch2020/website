@@ -6,8 +6,8 @@ const FEATURES = [
       </svg>
     ),
     color: 'fi-blue',
-    title: 'Smart Property Listings',
-    desc: 'Create detailed listings for rent or sale with BHK type, furnishing, floor info, amenities, pricing, and rich media.',
+    title: 'Detailed Listings',
+    desc: 'Add BHK type, furnishing, floor, amenities, price and up to 10 photos for each property.',
   },
   {
     icon: (
@@ -16,8 +16,8 @@ const FEATURES = [
       </svg>
     ),
     color: 'fi-amber',
-    title: 'Instant Push Notifications',
-    desc: 'Get real-time alerts when seekers contact you, view your listing, or when your property is verified by our admin team.',
+    title: 'Useful Alerts',
+    desc: 'Know when a broker calls, WhatsApps, saves your listing or downloads its photos.',
   },
   {
     icon: (
@@ -26,18 +26,18 @@ const FEATURES = [
       </svg>
     ),
     color: 'fi-green',
-    title: 'Admin-Verified Listings',
-    desc: 'Every listing is reviewed before going live, ensuring quality, accuracy, and trust for all platform users.',
+    title: 'Listing Checks',
+    desc: 'Our team reviews listings for complete and sensible details. You get an alert when yours is verified.',
   },
   {
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
       </svg>
     ),
     color: 'fi-purple',
-    title: 'Rich Media Uploads',
-    desc: 'Upload high-quality photos — interiors, exteriors, and floor plans — stored securely in the cloud via Cloudinary.',
+    title: 'Your Preferred Areas',
+    desc: 'Choose the Pune areas you work in and see their listings first.',
   },
   {
     icon: (
@@ -46,8 +46,8 @@ const FEATURES = [
       </svg>
     ),
     color: 'fi-blue',
-    title: 'Advanced Search & Filters',
-    desc: 'Find properties by city, locality, BHK type, furnishing, listing type, and price range — quickly and precisely.',
+    title: 'Search and Filters',
+    desc: 'Filter by area, BHK type, furnishing and price.',
   },
   {
     icon: (
@@ -56,8 +56,8 @@ const FEATURES = [
       </svg>
     ),
     color: 'fi-amber',
-    title: 'Fair Listing Quota',
-    desc: 'Transparent quota-based listing management gives every broker equal access with clear usage tracking and limits.',
+    title: 'Clear Listing Limits',
+    desc: 'Every account includes 10 rental and 10 sale slots. Your profile shows how many you have used.',
   },
 ]
 
@@ -67,8 +67,8 @@ export default function Features() {
       <div className="container">
         <div className="section-header reveal" data-anim="fade-up">
           <span className="section-badge">Features</span>
-          <h2>Everything a <span className="text-primary">Real Estate</span> Broker Needs</h2>
-          <p>BrokerLoop equips brokers and seekers with all the tools to list, discover, and connect — in one powerful mobile app.</p>
+          <h2>Everything a <span className="text-primary">Pune Broker</span> Needs</h2>
+          <p>Post, search and connect with other brokers in one mobile app.</p>
         </div>
         <div className="features-grid">
           {FEATURES.map((f, i) => (

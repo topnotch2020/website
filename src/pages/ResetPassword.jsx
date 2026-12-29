@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import AuthPageLayout from '../components/AuthPageLayout'
+import { usePageTitle } from '../hooks/usePageTitle.js'
 import { setPassword } from '../api/auth.js'
 import {
   buildAndroidIntentLink,
@@ -29,12 +30,7 @@ export default function ResetPassword() {
     [token]
   )
 
-  useEffect(() => {
-    document.title = 'Reset Password — BrokerLoop'
-    return () => {
-      document.title = 'BrokerLoop — Connect Brokers. Close Deals Faster.'
-    }
-  }, [])
+  usePageTitle('Reset Password')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -92,7 +88,7 @@ export default function ResetPassword() {
         subtitle="Your BrokerLoop password has been set successfully."
       >
         <div className="auth-alert auth-alert-success" role="status">
-          You can now sign in with your email and new password in the app.
+          Your password is updated. Sign in to the app with your email and new password.
         </div>
         <div className="auth-actions-stack">
           <a href={appDeepLink} className="btn btn-primary auth-submit">

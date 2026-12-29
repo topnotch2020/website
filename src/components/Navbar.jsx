@@ -61,7 +61,7 @@ export default function Navbar() {
 
         <div className="navbar-actions">
           <a href="#download" className="btn btn-primary nav-cta" onClick={(e) => handleLink(e, '#download')}>
-            Download App
+            Get the App
           </a>
           <button
             className={`hamburger${menuOpen ? ' open' : ''}`}

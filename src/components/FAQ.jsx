@@ -1,29 +1,34 @@
 import { useState, useRef } from 'react'
+import { SUPPORT_MAILTO } from '../constants/support.js'
 
 const FAQS = [
   {
     q: 'Who is BrokerLoop for?',
-    a: 'BrokerLoop is designed for two user types: real estate brokers who want to list and manage properties, and property seekers looking to rent or buy. Brokers register with a verified account and publish listings, while seekers browse, filter, and contact brokers directly through the app.',
+    a: 'Real estate brokers in Pune. Brokers use it to post properties and to find and contact other brokers.',
   },
   {
-    q: 'How do I list a property on BrokerLoop?',
-    a: 'After registering as a broker, go to the "Post" tab in the app. Fill in property details — BHK type, furnishing, price, location, amenities — and upload photos. Save as a draft first, then submit for admin verification. Once verified, your listing goes live instantly.',
+    q: 'How do I post a property?',
+    a: 'Sign in and tap Post Property. Add the details, price, area and photos, check the preview and submit. You need at least one photo and can add up to 10.',
   },
   {
-    q: 'How does the property verification process work?',
-    a: 'When you submit a listing it enters "Unverified" status. Our admin team reviews it for accuracy, completeness, and quality. Once approved, it moves to "Verified" and goes live. Rental listings remain active for 30 days and can be renewed with a single tap.',
+    q: 'How are listings checked?',
+    a: 'Our team reviews the details you submit and alerts you when the listing is verified. We do not check ownership or legal documents, so please confirm these yourself before any deal.',
   },
   {
-    q: 'Is BrokerLoop free to use?',
-    a: 'The BrokerLoop app is completely free to download and use. Brokers receive a quota of listings they can publish. Property seekers can browse, search, save favorites, and contact brokers at no cost. We may introduce optional premium features in the future, but our core platform remains free.',
+    q: 'Is BrokerLoop free?',
+    a: 'Yes. It is free to download and use, and every account includes 10 rental and 10 sale slots. If we add paid extras later, we will tell you first.',
   },
   {
-    q: 'What property types are supported?',
-    a: 'BrokerLoop supports all major residential types: Flats/Apartments (1RK to 4+BHK), Row Houses/Bungalows, Studio Apartments, and Penthouses/Duplexes. All property types can be listed for either Rent or Sale with flexible filters for seekers.',
+    q: 'How long does a listing stay active?',
+    a: 'A verified rental stays active for 30 days and a verified sale for 60. We remind you before it ends, and you can renew it after it expires.',
   },
   {
-    q: 'How can I contact a broker about a property?',
-    a: "Every verified listing on BrokerLoop displays the broker's full contact details including name and phone number. You can call or message the broker directly from the property detail page within the app — no middleman, no delay.",
+    q: 'How do I contact another broker?',
+    a: 'Sign in, open a property and tap Call or WhatsApp. You can look at some listings without an account, but broker details show only after you sign in.',
+  },
+  {
+    q: 'Is BrokerLoop available outside Pune?',
+    a: 'Not yet. We are starting with Pune.',
   },
 ]
 
@@ -62,7 +67,7 @@ export default function FAQ() {
         <div className="section-header reveal" data-anim="fade-up">
           <span className="section-badge">FAQ</span>
           <h2>Frequently Asked <span className="text-primary">Questions</span></h2>
-          <p>Everything you need to know about BrokerLoop. Can't find an answer? Reach out to our support team.</p>
+          <p>Can't find an answer? <a href={SUPPORT_MAILTO}>Email our support team</a>.</p>
         </div>
         <div className="faq-list reveal" data-anim="fade-up" style={{ '--delay': '0.1s' }}>
           {FAQS.map((item, i) => (

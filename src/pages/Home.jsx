@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { usePageTitle } from '../hooks/usePageTitle.js'
 import { useScrollReveal } from '../hooks/useScrollReveal.js'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
@@ -14,6 +15,7 @@ import BackToTop from '../components/BackToTop'
 export default function Home() {
   const rootRef = useRef(null)
   useScrollReveal(rootRef, [])
+  usePageTitle()
 
   return (
     <div ref={rootRef}>

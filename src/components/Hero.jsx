@@ -20,7 +20,7 @@ export default function Hero() {
             <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
             </svg>
-            India's Premier Real Estate Broker Platform
+            For real estate brokers in Pune
           </div>
 
           <h1 className="hero-title">
@@ -29,8 +29,8 @@ export default function Hero() {
           </h1>
 
           <p className="hero-subtitle">
-            BrokerLoop is India's dedicated marketplace for real estate brokers and property seekers.
-            List verified properties, discover premium listings, and transact with confidence.
+            Post your rental and sale properties, find listings from other brokers in Pune, and call or
+            WhatsApp them directly.
           </p>
 
           <div className="hero-actions">
@@ -38,7 +38,7 @@ export default function Hero() {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              Download App
+              Get the App
             </a>
             <a href="#how-it-works" className="btn btn-ghost-white btn-lg" onClick={(e) => scrollTo(e, '#how-it-works')}>
               How It Works
@@ -49,7 +49,7 @@ export default function Hero() {
           </div>
 
           <div className="hero-trust">
-            {['Free to download', 'Verified brokers', 'Secure platform'].map((t) => (
+            {['Free to download', 'Made for brokers', 'Pune listings'].map((t) => (
               <div className="trust-item" key={t}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" width="14" height="14"><polyline points="20 6 9 17 4 12" /></svg>
                 {t}
@@ -67,16 +67,15 @@ export default function Hero() {
                 <div className="app-statusbar" />
                 <div className="app-topbar">
                   <div className="app-greeting">
-                    <div className="app-greeting-sub">Good Morning 👋</div>
-                    <div className="app-greeting-name">Rajesh Kumar</div>
+                    <div className="app-greeting-name">BrokerLoop</div>
+                    <div className="app-greeting-sub">Pune</div>
                   </div>
-                  <div className="app-avatar">RK</div>
                 </div>
                 <div className="app-search">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2" width="12" height="12"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-                  Search city, locality…
+                  Search by location or broker
                 </div>
-                <div className="app-section-label">Featured Listings</div>
+                <div className="app-section-label">Listings</div>
                 <div className="app-cards">
                   <div className="app-prop-card">
                     <div className="app-prop-img" style={{ background: 'linear-gradient(135deg,#667eea,#764ba2)' }}>
@@ -87,7 +86,7 @@ export default function Hero() {
                       <div className="app-prop-price">₹25,000/mo</div>
                       <div className="app-prop-loc">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="9" height="9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                        Bandra West, Mumbai
+                        Baner, Pune
                       </div>
                     </div>
                   </div>
@@ -96,11 +95,11 @@ export default function Hero() {
                       <span className="app-prop-tag sale">SALE</span>
                     </div>
                     <div className="app-prop-body">
-                      <div className="app-prop-title">3 BHK Row House</div>
-                      <div className="app-prop-price">₹85 Lakh</div>
+                      <div className="app-prop-title">3 BHK Flat</div>
+                      <div className="app-prop-price">₹1.2 Cr</div>
                       <div className="app-prop-loc">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="9" height="9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                        Koregaon Park, Pune
+                        Wakad, Pune
                       </div>
                     </div>
                   </div>
@@ -117,8 +116,8 @@ export default function Hero() {
             <div className="float-card float-top">
               <div className="float-icon">🔔</div>
               <div>
-                <div className="float-title">New Inquiry!</div>
-                <div className="float-sub">Someone is interested in your 3BHK</div>
+                <div className="float-title">New contact request</div>
+                <div className="float-sub">A broker called about your 3 BHK</div>
               </div>
             </div>
             <div className="float-card float-bottom">
@@ -129,6 +128,7 @@ export default function Hero() {
               </div>
             </div>
           </div>
+          <p className="sample-note">Sample screen</p>
         </div>
       </div>
 
