@@ -599,47 +599,6 @@ p {
 .hero-wave svg { width: 100%; height: 70px; }
 
 /* ═══════════════════════════════════════════════════════════════
-   STATS
-   ═══════════════════════════════════════════════════════════════ */
-.stats-section {
-  padding: 60px 0;
-  background: var(--white);
-  border-bottom: 1px solid var(--gray-200);
-}
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-}
-.stat-item {
-  text-align: center;
-  padding: 24px;
-  border-right: 1px solid var(--gray-200);
-}
-.stat-item:last-child { border-right: none; }
-
-.stat-number {
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 800;
-  color: var(--primary);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.stat-plus {
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: var(--accent);
-  vertical-align: top;
-  margin-top: 2px;
-}
-.stat-label {
-  font-size: 0.875rem;
-  color: var(--gray-500);
-  font-weight: 500;
-  margin-top: 6px;
-}
-
-/* ═══════════════════════════════════════════════════════════════
    FEATURES
    ═══════════════════════════════════════════════════════════════ */
 .features-grid {
@@ -967,12 +926,14 @@ p {
   transition: var(--transition);
   min-width: 190px;
 }
-.store-btn:hover {
+.store-btn-soon { background: var(--gray-100); color: var(--gray-600); border: 1px dashed var(--gray-300); cursor: default; }
+a.store-btn:hover {
   background: var(--primary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }
-.store-btn-text span { display: block; font-size: 0.72rem; color: rgba(255,255,255,0.65); }
+.store-btn-text { text-align: left; }
+.store-btn-text span { display: block; font-size: 0.72rem; opacity: 0.8; }
 .store-btn-text strong { font-size: 1.05rem; }
 
 /* Waitlist form */
@@ -1008,47 +969,6 @@ p {
 }
 .form-msg.success { color: var(--green); }
 .form-msg.error   { color: #dc2626; }
-
-/* ═══════════════════════════════════════════════════════════════
-   TESTIMONIALS
-   ═══════════════════════════════════════════════════════════════ */
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.testimonial-card {
-  background: var(--white);
-  border-radius: var(--r-lg);
-  padding: 32px 28px;
-  border: 1px solid var(--gray-200);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  transition: var(--transition);
-}
-.testimonial-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
-
-.t-stars { font-size: 1rem; color: var(--accent); letter-spacing: 2px; }
-.t-text  { font-size: 0.92rem; color: var(--gray-600); flex: 1; line-height: 1.7; font-style: italic; }
-
-.t-author { display: flex; align-items: center; gap: 12px; }
-.t-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: white;
-  font-size: 0.8rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.t-name { font-weight: 700; font-size: 0.88rem; color: var(--gray-900); }
-.t-role { font-size: 0.78rem; color: var(--gray-500); }
 
 /* ═══════════════════════════════════════════════════════════════
    FAQ
@@ -1210,11 +1130,8 @@ p {
 
   .features-grid       { grid-template-columns: repeat(2, 1fr); }
   .prop-types-grid     { grid-template-columns: repeat(2, 1fr); }
-  .testimonials-grid   { grid-template-columns: 1fr 1fr; }
   .for-brokers-inner   { grid-template-columns: 1fr; }
   .fb-visual           { display: none; }
-  .stats-grid          { grid-template-columns: repeat(2, 1fr); }
-  .stat-item:nth-child(2) { border-right: none; }
   .footer-top          { grid-template-columns: 1fr 1fr; }
   .footer-brand        { grid-column: span 2; }
 }
@@ -1251,11 +1168,6 @@ p {
   /* Hero */
   .hero { padding: 100px 0 60px; }
 
-  /* Stats */
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .stat-item  { border-right: none; border-bottom: 1px solid var(--gray-200); }
-  .stat-item:nth-last-child(-n+2) { border-bottom: none; }
-
   /* How it works — stack vertically */
   .hiw-steps     { grid-template-columns: 1fr; gap: 32px; }
   .hiw-connector { display: none; }
@@ -1263,7 +1175,6 @@ p {
   /* Others */
   .features-grid     { grid-template-columns: 1fr; }
   .prop-types-grid   { grid-template-columns: 1fr 1fr; }
-  .testimonials-grid { grid-template-columns: 1fr; }
 
   /* Download */
   .store-buttons    { flex-direction: column; align-items: center; }
