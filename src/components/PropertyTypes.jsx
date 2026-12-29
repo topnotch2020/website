@@ -3,25 +3,25 @@ const TYPES = [
     emoji: '🏢',
     gradient: 'linear-gradient(135deg,#667eea,#764ba2)',
     title: 'Flat / Apartment',
-    desc: '1RK to 4+BHK apartments in residential complexes across major cities',
+    desc: 'From 1 RK to 4+ BHK',
   },
   {
     emoji: '🏡',
     gradient: 'linear-gradient(135deg,#f093fb,#f5576c)',
     title: 'Row House / Bungalow',
-    desc: 'Independent homes with private entrance, garden, and personal space',
+    desc: 'Independent homes',
   },
   {
     emoji: '🏠',
     gradient: 'linear-gradient(135deg,#4facfe,#00f2fe)',
     title: 'Studio Apartment',
-    desc: 'Compact, efficient living spaces perfect for singles or young couples',
+    desc: 'Compact homes for one or two people',
   },
   {
     emoji: '🏙️',
     gradient: 'linear-gradient(135deg,#43e97b,#38f9d7)',
     title: 'Penthouse / Duplex',
-    desc: 'Premium luxury residences with panoramic views and premium finishes',
+    desc: 'Top-floor and two-level homes',
   },
 ]
 
@@ -31,8 +31,8 @@ export default function PropertyTypes() {
       <div className="container">
         <div className="section-header reveal" data-anim="fade-up">
           <span className="section-badge">Listings</span>
-          <h2>All Property Types, <span className="text-primary">One Platform</span></h2>
-          <p>From studio apartments to luxury penthouses — BrokerLoop supports all residential property types for rent and sale.</p>
+          <h2>Homes for Rent and Sale <span className="text-primary">in Pune</span></h2>
+          <p>List every common type of home.</p>
         </div>
         <div className="prop-types-grid">
           {TYPES.map((t, i) => (

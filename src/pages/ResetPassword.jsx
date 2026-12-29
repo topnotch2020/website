@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import AuthPageLayout from '../components/AuthPageLayout'
+import { usePageTitle } from '../hooks/usePageTitle.js'
 import { setPassword } from '../api/auth.js'
 import {
   buildAndroidIntentLink,
@@ -17,6 +18,7 @@ export default function ResetPassword() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [wasRefused, setWasRefused] = useState(false)
   const [success, setSuccess] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -29,21 +31,13 @@ export default function ResetPassword() {
     [token]
   )
 
-  useEffect(() => {
-    document.title = 'Reset Password — BrokerLoop'
-    return () => {
-      document.title = 'BrokerLoop — Connect Brokers. Close Deals Faster.'
-    }
-  }, [])
+  usePageTitle('Reset Password')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
+    setWasRefused(false)
 
-    if (!token) {
-      setError('This password reset link is missing a token.')
-      return
-    }
     if (!PASSWORD_REGEX.test(password)) {
       setError('Password must be 8+ characters with uppercase, lowercase, and a number.')
       return
@@ -58,7 +52,8 @@ export default function ResetPassword() {
       await setPassword(token, password)
       setSuccess(true)
     } catch (err) {
-      setError(err.message || 'Unable to set your password. The link may have expired.')
+      setError(err.message)
+      setWasRefused(err.status === 400)
     } finally {
       setIsSubmitting(false)
     }
@@ -67,19 +62,14 @@ export default function ResetPassword() {
   if (!token) {
     return (
       <AuthPageLayout
-        title="Link expired"
-        subtitle="This password reset link is invalid or missing."
-        footer={
-          <p className="auth-footer-note">
-            Need a new link? <Link to="/forgot-password">Request password reset</Link>
-          </p>
-        }
+        title="This link is incomplete"
+        subtitle="Part of the password reset link is missing."
       >
         <div className="auth-alert auth-alert-error" role="alert">
-          Invalid or expired password reset link. Please request a new one.
+          Open the link again from the email, or ask for a new one.
         </div>
         <Link to="/forgot-password" className="btn btn-primary auth-submit">
-          Request new link
+          Ask for a new link
         </Link>
       </AuthPageLayout>
     )
@@ -92,7 +82,7 @@ export default function ResetPassword() {
         subtitle="Your BrokerLoop password has been set successfully."
       >
         <div className="auth-alert auth-alert-success" role="status">
-          You can now sign in with your email and new password in the app.
+          Your password is updated. Sign in to the app with your email and new password.
         </div>
         <div className="auth-actions-stack">
           <a href={appDeepLink} className="btn btn-primary auth-submit">
@@ -144,7 +134,8 @@ export default function ResetPassword() {
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           {error ? (
             <div className="auth-alert auth-alert-error" role="alert">
-              {error}
+              {error}{' '}
+              {wasRefused ? <Link to="/forgot-password">Ask for a new link</Link> : null}
             </div>
           ) : null}
 

@@ -1,24 +1,9 @@
+import { PRIVACY_SECTIONS, TERMS_SECTIONS } from './legalContent.js'
+import { buildMailto, SUPPORT_EMAIL } from './support.js'
+
 export const DEFAULT_APP_CONTENT = {
-  privacyPolicy: {
-    sections: [
-      {
-        title: 'Information We Use',
-        body: 'We use your profile details, listing activity, and device information to operate broker accounts, property listings, notifications, and support workflows inside BrokerLoop.',
-      },
-      {
-        title: 'Why We Use It',
-        body: 'Your data helps us show listings, connect brokers and buyers or tenants, deliver notifications, and improve platform reliability.',
-      },
-      {
-        title: 'Sharing and Security',
-        body: 'We only share the details needed for listing visibility and broker contact. Sensitive account data is kept behind authenticated APIs.',
-      },
-      {
-        title: 'Need Help',
-        body: 'For policy questions or account requests, use Help & Support from the profile screen or contact us through the channels listed on our website.',
-      },
-    ],
-  },
+  privacyPolicy: { sections: PRIVACY_SECTIONS },
+  termsOfService: { sections: TERMS_SECTIONS },
   helpSupport: {
     introTitle: 'Need a hand?',
     introBody:
@@ -27,22 +12,8 @@ export const DEFAULT_APP_CONTENT = {
       {
         type: 'email',
         title: 'Email Support',
-        subtitle: 'brokerloopapp@gmail.com',
-        value: 'brokerloopapp@gmail.com',
-        enabled: true,
-      },
-      {
-        type: 'phone',
-        title: 'Call Support',
-        subtitle: '+91 98765 43210',
-        value: '+919876543210',
-        enabled: true,
-      },
-      {
-        type: 'whatsapp',
-        title: 'WhatsApp Support',
-        subtitle: 'Chat with the support desk',
-        value: '919876543210',
+        subtitle: SUPPORT_EMAIL,
+        value: SUPPORT_EMAIL,
         enabled: true,
       },
     ],
@@ -53,7 +24,7 @@ export function buildSupportUrl(channel) {
   const value = channel.value.trim()
   switch (channel.type) {
     case 'email':
-      return `mailto:${value}?subject=${encodeURIComponent('BrokerLoop Support')}`
+      return buildMailto(value)
     case 'phone': {
       const digits = value.replace(/\D/g, '')
       return `tel:+${digits.replace(/^\+/, '')}`
