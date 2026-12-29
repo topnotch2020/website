@@ -1,10 +1,4 @@
 export default function Hero() {
-  const scrollTo = (e, href) => {
-    e.preventDefault()
-    const el = document.querySelector(href)
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' })
-  }
-
   return (
     <section className="hero" id="hero">
       <div className="hero-bg">
@@ -34,13 +28,13 @@ export default function Hero() {
           </p>
 
           <div className="hero-actions">
-            <a href="#download" className="btn btn-accent btn-lg" onClick={(e) => scrollTo(e, '#download')}>
+            <a href="#download" className="btn btn-accent btn-lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
               </svg>
               Get the App
             </a>
-            <a href="#how-it-works" className="btn btn-ghost-white btn-lg" onClick={(e) => scrollTo(e, '#how-it-works')}>
+            <a href="#how-it-works" className="btn btn-ghost-white btn-lg">
               How It Works
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <polyline points="9 18 15 12 9 6" />

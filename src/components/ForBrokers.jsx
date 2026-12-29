@@ -30,12 +30,7 @@ export default function ForBrokers() {
                 </li>
               ))}
             </ul>
-            <a href="#download" className="btn btn-accent btn-lg" style={{ marginTop: '2rem' }}
-              onClick={(e) => {
-                e.preventDefault()
-                const el = document.querySelector('#download')
-                if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' })
-              }}>
+            <a href="#download" className="btn btn-accent btn-lg" style={{ marginTop: '2rem' }}>
               Get the App
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16"><polyline points="9 18 15 12 9 6" /></svg>
             </a>

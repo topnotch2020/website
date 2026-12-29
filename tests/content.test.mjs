@@ -29,3 +29,16 @@ test('store buttons without an address are not links', () => {
   assert.equal(html.match(/Coming soon/g).length, 2)
   assert.doesNotMatch(html, /href="#"/)
 })
+
+test('an unknown address says so and links home', () => {
+  const html = render('/nope')
+  assert.match(html, /find that page/)
+  assert.match(html, /href="\/"[^>]*>Go to the home page/)
+})
+
+test('a reset link without its code is called incomplete, not expired', () => {
+  const html = render('/reset-password')
+  assert.match(html, /This link is incomplete/)
+  assert.doesNotMatch(html, /expired/i)
+  assert.match(html, /href="\/forgot-password"/)
+})
