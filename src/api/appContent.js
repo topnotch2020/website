@@ -1,6 +1,5 @@
 import { DEFAULT_APP_CONTENT } from '../constants/defaultAppContent.js'
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || ''
+import { API_BASE_URL } from './client.js'
 
 let cachedContent = null
 
