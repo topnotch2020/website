@@ -16,20 +16,6 @@ export const DEFAULT_APP_CONTENT = {
         value: SUPPORT_EMAIL,
         enabled: true,
       },
-      {
-        type: 'phone',
-        title: 'Call Support',
-        subtitle: '+91 98765 43210',
-        value: '+919876543210',
-        enabled: true,
-      },
-      {
-        type: 'whatsapp',
-        title: 'WhatsApp Support',
-        subtitle: 'Chat with the support desk',
-        value: '919876543210',
-        enabled: true,
-      },
     ],
   },
 }
