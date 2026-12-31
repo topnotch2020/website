@@ -1,5 +1,5 @@
 import { DEFAULT_APP_CONTENT } from '../constants/defaultAppContent.js'
-import { API_BASE_URL } from './client.js'
+import { API_BASE_URL, SERVER_HEADERS } from './client.js'
 
 // A made-up number that older saved content can still hold. It is nobody at BrokerLoop, so it is never shown.
 const SAMPLE_NUMBER = '9876543210'
@@ -24,7 +24,7 @@ export async function fetchAppContent(force = false) {
   if (!API_BASE_URL) return DEFAULT_APP_CONTENT
 
   try {
-    const response = await fetch(`${API_BASE_URL}/api/v1/meta/app-content`)
+    const response = await fetch(`${API_BASE_URL}/api/v1/meta/app-content`, { headers: SERVER_HEADERS })
     if (!response.ok) throw new Error('Failed to fetch app content')
     cachedContent = mergeContent((await response.json())?.data)
     return cachedContent
